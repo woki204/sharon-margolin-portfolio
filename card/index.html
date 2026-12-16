@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>Sharon Margolin · שרון מרגולין</title>
+  <meta name="claude:search" content="A mobile digital business card with a full-body video presenter standing on a glowing floor disc in a dark studio. Social icons float beside him, a button plays a spoken greeting, and a Save Contact button downloads a vCard with photo. Also known as a virtual business card or link-in-bio page.">
+  <meta name="description" content="מרצה לבינה מלאכותית לבתי ספר | ווקי שרון מרגולין">
+  <meta property="og:title" content="Sharon Margolin · שרון מרגולין">
+  <meta property="og:description" content="מרצה לבינה מלאכותית לבתי ספר | ווקי שרון מרגולין">
+  <meta property="og:image" content="assets/avatar.jpg">
+  <link rel="icon" href="assets/avatar.jpg">
+  <link rel="preload" href="assets/idle.mp4" as="video" type="video/mp4">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- AR: live rear-camera feed (bottom layer) -->
+  <video id="cam" class="cam" playsinline webkit-playsinline muted autoplay aria-hidden="true"></video>
+
+  <main class="card">
+    <header class="intro">
+      <h1 class="name">
+        <span lang="he">שרון מרגולין</span>
+        <span class="name-en" lang="en" dir="ltr">Sharon Margolin</span>
+      </h1>
+      <p class="role"><span>מרצה לבינה מלאכותית לבתי ספר</span><span class="brand">ווקי שרון מרגולין</span></p>
+    </header>
+
+    <section class="stage" aria-label="Sharon Margolin">
+      <div class="figure">
+      <div class="floor" aria-hidden="true">
+        <div class="disc"></div>
+        <div class="disc-ring"></div>
+      </div>
+
+      <canvas id="character" class="character" width="720" height="1280" aria-hidden="true"></canvas>
+
+      <!-- Video sources: decoded off-screen and composited onto the canvas -->
+      <video id="idle" src="assets/idle.mp4" muted playsinline webkit-playsinline loop preload="auto" autoplay></video>
+      <video id="talking" src="assets/talking.mp4" playsinline webkit-playsinline preload="auto"></video>
+
+      <nav class="socials" aria-label="Social links">
+        <a class="social s-left s1" href="https://www.instagram.com/woki2004/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
+        </a>
+        <a class="social s-left s2" href="https://wa.me/972526673667" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.7 21.4l4.8-1.3A9.3 9.3 0 1 0 12 2.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .5 0 .7.5l.9 2.1c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4 0 .7.5.8 1.1 1.5 1.8 2 .6.5 1.2.8 1.6 1 .3.1.5.1.7-.1l.7-.8c.2-.3.4-.3.7-.2l2 .9c.3.2.5.3.5.5 0 .3 0 1-.5 1.6-.5.5-1.4 1-2.3.9-1-.1-2.6-.6-4.3-2.1-1.9-1.7-2.9-3.6-3.2-4.5-.3-1-.1-2.2.8-3.2Z" fill="currentColor"/></svg>
+        </a>
+        <a class="social s-right s3" href="https://www.youtube.com/@wokispower" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5.2-3Z" fill="currentColor"/></svg>
+        </a>
+        <a class="social s-right s4" href="https://woki204.github.io/sharon-margolin-portfolio/" target="_blank" rel="noopener" aria-label="Website / Portfolio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2S14.6 18.6 12 21.2M12 2.8C9.4 5.4 8.2 8.5 8.2 12s1.2 6.6 3.8 9.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        </a>
+      </nav>
+      </div>
+
+      <button id="hear" class="hear" type="button">
+        <span class="hear-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="wave" d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="hear-label" lang="en" dir="ltr">Tap to Hear Me</span>
+      </button>
+    </section>
+
+    <footer class="actions">
+      <button id="save" class="save" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c.8-3.6 3.6-5.6 7-5.6 1.4 0 2.6.3 3.7.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 14v7M14.5 17.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>שמירת איש קשר</span>
+        <span class="save-en" lang="en" dir="ltr">Save Contact</span>
+      </button>
+      <button id="arBtn" class="ar-btn" type="button" lang="en" dir="ltr">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 7.5 16 9.8v4.4L12 16.5 8 14.2V9.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9.8l4 2.3 4-2.3M12 12.1v4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>Put Me in Your Room (AR)</span>
+      </button>
+    </footer>
+
+    <!-- AR controls -->
+    <div id="arUi" class="ar-ui" hidden>
+      <button id="arExit" class="ar-exit" type="button" aria-label="Exit AR">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="arUnlock" class="ar-unlock" type="button" lang="en" dir="ltr">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Unlock / Adjust</span>
+      </button>
+      <div class="ar-panel" lang="en" dir="ltr">
+        <p class="ar-hint">Drag me anywhere &middot; slide to resize</p>
+        <label class="ar-scale">
+          <span class="ar-scale-ico small" aria-hidden="true">A</span>
+          <input id="arScale" type="range" min="0.4" max="1.8" step="0.01" value="1" aria-label="Character size">
+          <span class="ar-scale-ico" aria-hidden="true">A</span>
+          <output id="arScaleVal">1.0×</output>
+        </label>
+        <button id="arLock" class="ar-lock" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          Lock Me Here
+        </button>
+      </div>
+    </div>
+
+    <div id="arMsg" class="ar-msg" role="alertdialog" aria-modal="true" aria-labelledby="arMsgTitle" hidden>
+      <div class="ar-msg-box">
+        <h2 id="arMsgTitle">לא ניתן לפתוח את המצלמה</h2>
+        <p id="arMsgText"></p>
+        <button id="arMsgClose" type="button">הבנתי</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
